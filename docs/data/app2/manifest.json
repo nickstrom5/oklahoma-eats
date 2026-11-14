@@ -1,0 +1,28 @@
+{
+ "schema": 2,
+ "version": "2026-11-07.1",
+ "records_through": "2026-11-07",
+ "min_app_build": 1,
+ "files": {
+  "detail-all": {
+   "path": "detail-all-88cd8ab1b50d.json",
+   "sha256": "88cd8ab1b50d85b7ddc8846907747c25f32c6022dab7dbcd3a900ae0a8ebdceb",
+   "bytes": 3111184
+  },
+  "places": {
+   "path": "places-114e0f8f034b.json",
+   "sha256": "114e0f8f034bf0387dd7267b3e94df295c1f6185e2b8da0cf49a202b69d4f0e8",
+   "bytes": 1915798
+  },
+  "state": {
+   "path": "state-66f70018c2b1.json",
+   "sha256": "66f70018c2b1079046358ef51261fab17be0e02587d21b2ec21deb155b50d4f9",
+   "bytes": 11204
+  }
+ },
+ "counts": {
+  "places": 10404,
+  "restaurants": 9881,
+  "bytes": 5038186
+ }
+}
