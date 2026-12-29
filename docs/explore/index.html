@@ -2,7 +2,7 @@
 <html lang="en" data-base="/oklahoma-eats">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8MgzN7mnA4bKXPgNQWIvAMXJ3uhPjnYLjilodsWVWiA='; style-src 'sha256-NlR2bnavaq453g1cxFsU8PLyRWvoiolmnfFQDFDt7XI='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nSbeWGOFA56V0Tb6bM2g4o7eA1QLZ6MAoDsYs3FoLS0='; style-src 'sha256-NlR2bnavaq453g1cxFsU8PLyRWvoiolmnfFQDFDt7XI='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oklahoma Restaurant Search: Map, Onion Burgers &amp; More</title>
 <meta name="description" content="Look up 9,881 Oklahoma restaurants by name, town, county, street or dish, and map 47 hand-checked places from onion burgers to barbecue, with addresses.">
@@ -306,7 +306,7 @@
   </section>
   <p id="ex-loading" hidden>Loading the restaurant list…</p>
   <noscript><p>The search needs JavaScript. The guides work without it: <a href="/oklahoma-eats/oklahoma-onion-burgers.html">Onion burgers &amp; burger joints</a>, <a href="/oklahoma-eats/oklahoma-chicken-fried-steak.html">Chicken-fried steak</a>, <a href="/oklahoma-eats/oklahoma-barbecue.html">Oklahoma barbecue</a>, <a href="/oklahoma-eats/oklahoma-route-66-diners.html">Route 66 stops</a>, <a href="/oklahoma-eats/oklahoma-james-beard-restaurants.html">James Beard honors</a>.</p></noscript>
-  <div id="ex-app" hidden data-ver="73c8af50e18d">
+  <div id="ex-app" hidden data-ver="ddcd65326957">
     <div class="ex-controls">
       <div class="ex-guides" role="group" aria-label="Guides"><button type="button" data-g="burgers" aria-pressed="false">Onion burgers &amp; burger joints</button><button type="button" data-g="cfs" aria-pressed="false">Chicken-fried steak</button><button type="button" data-g="bbq" aria-pressed="false">Oklahoma barbecue</button><button type="button" data-g="route66" aria-pressed="false">Route 66 stops</button><button type="button" data-g="honors" aria-pressed="false">James Beard</button><button type="button" data-g="oldest" aria-pressed="false">Oldest</button><button type="button" data-g="scores" aria-pressed="false">OSDH inspections</button><button type="button" data-g="all" aria-pressed="false">All restaurants</button><button type="button" data-g="saved" aria-pressed="false">Saved</button></div>
       <div class="ex-row1">
@@ -635,7 +635,7 @@
   // with PHIN's own note; never a grade of ours, and no list is ordered by it
   const inspectionSection = (d, p) => {
     const ins = Array.isArray(d.ins) && d.ins.length >= 3 ? d.ins : null;
-    const note = `<p class="ex-fine">How many violations the Oklahoma State Department of Health's PHIN search notes for the inspection. OSDH gives no score or grade, and this site computes none. PHIN: "An inspection is a snapshot in time. A review of the inspection history is a better indicator of a food service establishments operational conditions."</p>`;
+    const note = `<p class="ex-fine">How many violations the Oklahoma State Department of Health's PHIN search notes for the inspection${(META.through || {}).phin ? `; our copy of it runs through ${esc(fmtDate(META.through.phin))}` : ""}. OSDH gives no score or grade, and this site computes none. PHIN: "An inspection is a snapshot in time. A review of the inspection history is a better indicator of a food service establishments operational conditions."</p>`;
     const link = `<p><a href="${DPH_URL}" rel="noopener" target="_blank">Search PHIN's inspection reports</a></p>`;
     if (ins) return section("Health inspections", kv("Latest inspection (OSDH)", `${fmtDate(ins[1])} · ${ins[0]}`) + note + link);
     return section("Health inspections", `<p class="ex-fine">The Oklahoma State Department of Health licenses every food establishment. This place isn't matched to an inspection in its PHIN search, so none is shown.</p>` + link);
@@ -919,7 +919,7 @@
     if (PAGE_VER && typeof d.ver !== "string") throw new Error("core.json from before versioning");
     DV = typeof d.ver === "string" ? d.ver : "";
     GENERATED = d.generated; CAL = d.calibration || {}; SOURCES = d.srcs || []; DETAIL_FILES = d.dfiles || [];
-    META = { permits: d.permits_updated };
+    META = { permits: d.permits_updated, through: d.ins_through };
     const n = d.n, towns = new Map(), C = { ...d.cols };
     for (const [k, pairs] of Object.entries(d.sparse || {})) {   // mostly-empty columns arrive as [[index, value], ...]
       const col = new Array(n).fill(null);

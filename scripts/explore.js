@@ -294,7 +294,7 @@
   // with PHIN's own note; never a grade of ours, and no list is ordered by it
   const inspectionSection = (d, p) => {
     const ins = Array.isArray(d.ins) && d.ins.length >= 3 ? d.ins : null;
-    const note = `<p class="ex-fine">How many violations the Oklahoma State Department of Health's PHIN search notes for the inspection. OSDH gives no score or grade, and this site computes none. PHIN: "An inspection is a snapshot in time. A review of the inspection history is a better indicator of a food service establishments operational conditions."</p>`;
+    const note = `<p class="ex-fine">How many violations the Oklahoma State Department of Health's PHIN search notes for the inspection${(META.through || {}).phin ? `; our copy of it runs through ${esc(fmtDate(META.through.phin))}` : ""}. OSDH gives no score or grade, and this site computes none. PHIN: "An inspection is a snapshot in time. A review of the inspection history is a better indicator of a food service establishments operational conditions."</p>`;
     const link = `<p><a href="${DPH_URL}" rel="noopener" target="_blank">Search PHIN's inspection reports</a></p>`;
     if (ins) return section("Health inspections", kv("Latest inspection (OSDH)", `${fmtDate(ins[1])} · ${ins[0]}`) + note + link);
     return section("Health inspections", `<p class="ex-fine">The Oklahoma State Department of Health licenses every food establishment. This place isn't matched to an inspection in its PHIN search, so none is shown.</p>` + link);
@@ -578,7 +578,7 @@
     if (PAGE_VER && typeof d.ver !== "string") throw new Error("core.json from before versioning");
     DV = typeof d.ver === "string" ? d.ver : "";
     GENERATED = d.generated; CAL = d.calibration || {}; SOURCES = d.srcs || []; DETAIL_FILES = d.dfiles || [];
-    META = { permits: d.permits_updated };
+    META = { permits: d.permits_updated, through: d.ins_through };
     const n = d.n, towns = new Map(), C = { ...d.cols };
     for (const [k, pairs] of Object.entries(d.sparse || {})) {   // mostly-empty columns arrive as [[index, value], ...]
       const col = new Array(n).fill(null);

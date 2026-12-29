@@ -50,7 +50,7 @@ BRAND = "Oklahoma Eats"
 TAGLINE = "Onion burgers, BBQ & Route 66"
 EMAIL = "nick@eatsranked.com"   # Nick, 2026-10-12: the site's contact address (Cloudflare Email Routing)
 PUBLISHED = "2026-11-06"        # the site's first publication (Article datePublished)
-SITE_REV = "2026-11-19"         # the last change to this generator's own copy or code: bump it when you change the words
+SITE_REV = "2026-12-29"         # the last change to this generator's own copy or code: bump it when you change the words
 POLICY_UPDATED = "2026-11-19"   # privacy policy and terms: bump only when their text changes
 PRIVACY_UPDATED = "2026-11-19"  # the privacy policy alone (11-19: the app is Eats Ranked, with its own policy on the hub)
 # The app. This site is the Oklahoma guide on the web. On iPhone and iPad the same guide is inside Eats Ranked, the one app that
@@ -85,7 +85,12 @@ assert DETAIL_SRC, "data/app/detail-*.json are missing"
 def merged(r):
     """One place with its detail fields (phone, website; county records and inspection history where a state has them) put back."""
     out = dict(r)
-    out.update(DETAIL_SRC.get(r["id"]) or {})
+    d = dict(DETAIL_SRC.get(r["id"]) or {})
+    # the detail file's "in" is the inspection history ({"n", "h"}); the core's "in" is the latest result [jurisdiction, result, date]:
+    # keep both (the history once overwrote the latest result, so no result reached the site)
+    if "in" in d:
+        out["in_hist"] = d.pop("in")
+    out.update(d)
     return out
 
 
@@ -101,7 +106,9 @@ SCORE_LIST = {}   # no inspection list in Oklahoma's data
 DISCLAIMER = ""
 VOKC_URL = "https://www.visitokc.com/blog/all-posts/post/jamesbeardchefsandrestaurantsinokc/"
 MI_URL = "https://guide.michelin.com/us/en/oklahoma/restaurants"
-RESULTS = D.get("results") or []            # none in Oklahoma's data
+# the count on PHIN ("No violations reported", "1 violation noted", ...); the data keeps the first 20 of an inspection's notes, so its
+# "20 violations noted" is 20 or more there
+RESULTS = ["20 or more violations noted" if x == "20 violations noted" else x for x in D.get("results") or []]
 INS_JUR = D.get("ins_jur") or []
 INS_THROUGH = D.get("inspections_through") or {}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
@@ -163,6 +170,12 @@ def blocked_site(u):
     return None
 
 
+# Inspection results this website leaves out, by place id: pipeline/results_left_out.json says why. The result goes, the place stays.
+LEFT_OUT = json.load(open(f"{ROOT}/pipeline/results_left_out.json"))
+_changed = LEFT_OUT.get("changed_since") or {"through": {}, "places": []}   # counts only while this is still the same copy of the agency's data
+HELD = set(LEFT_OUT["other_business"]) | {k for k in _changed["places"] if _changed["through"].items() <= (D.get("inspections_through") or {}).items()}
+
+
 class P:
     """One place, with the same meaning the app gives each field (OklahomaEats/Models/Place.swift)."""
 
@@ -197,6 +210,9 @@ class P:
         ins = r.get("in") if isinstance(r.get("in"), list) else None   # [list index, score index, date]: the county's published score
         self.ins = ((RESULTS[ins[1]], ins[2], INS_JUR[ins[0]] if 0 <= ins[0] < len(INS_JUR) else "")
                     if ins and len(ins) >= 3 and 0 <= ins[1] < len(RESULTS) else None)
+        self.ins_left_out = bool(self.ins) and r["id"] in HELD
+        if self.ins_left_out:
+            self.ins = None   # the result goes, the place stays
 
     def featured_key(self):
         # the app's "Featured first": honored places, then documented founding year, then name
@@ -216,6 +232,11 @@ class P:
 
 PLACES = [P(r) for r in RECS]
 REST = [p for p in PLACES if not p.venue]
+# Stop the build when a result in data/app/places.json wouldn't reach the site: the detail file's history once overwrote every one of
+# them (see merged()), and the pages said "0 restaurants". Only the results left out on purpose may be missing.
+_lost = [p.name for r, p in zip(D["places"], PLACES) if r.get("in") and not p.venue and not p.ins_left_out
+         and (p.ins or ())[:2] != (RESULTS[r["in"][1]], r["in"][2])]
+assert not _lost, f"{len(_lost):,} inspection results in data/app/places.json don't reach the site, see merged(): {', '.join(_lost[:5])}"
 
 GUIDE_TAGS = [("burgers", BURGERS), ("cfs", CFS), ("bbq", BBQ), ("route66", ROUTE66)]
 L = {k: sorted([p for p in REST if p.in_guide(t)], key=P.featured_key) for k, t in GUIDE_TAGS}
@@ -1136,10 +1157,12 @@ for i, p in enumerate(WEB):
 assert len(set(ids)) == len(ids), "place ids must be unique (saved places and #p= links use them)"
 for f in glob.glob(f"{DOCS}/data/detail*.json"):   # files from an older layout or a region that emptied
     os.remove(f)
+assert sum("ins" in x for s in shards.values() for x in s.values()) == sum(1 for p in REST if p.ins), "a result is missing from the web app's data"
+assert sum(v is not None for v in cols["sd"]) == sum(1 for p in REST if p.ins), "the inspections list doesn't match the results on the places"
 # columns that are mostly empty (hand-checked and honored facts) go as [[index, value], ...] instead of 17,000 nulls
 sparse = {k: [[i, v] for i, v in enumerate(cols.pop(k)) if v is not None]
           for k in list(cols) if sum(v is not None for v in cols[k]) < len(WEB) * 0.05}
-core = {"generated": D["generated"], "permits_updated": PERMITS_UPDATED,
+core = {"generated": D["generated"], "permits_updated": PERMITS_UPDATED, "ins_through": INS_THROUGH,
         "n": len(WEB), "cities": CITIES, "cuisines": CUISINES, "counties": COUNTIES + ["Oklahoma"],
         "brands": D["brands"], "srcs": D["srcs"], "calibration": CAL, "cols": cols, "sparse": sparse,
         "dfiles": [f if dk in shards else None for dk, f in enumerate(DFILES)]}   # null: that county has no extras, so no file
@@ -1522,6 +1545,9 @@ if noindexed:
 print(f"restaurants {N_REST:,} in {N_TOWNS} towns | official {N_OFFICIAL:,} | hand-checked on a guide {N_HC} | "
       + " | ".join(f"{k} {len(v)}" for k, v in L.items()) + f" | oldest {len(OLD_L)} | honors {len(HON_L)} | serves alcohol (state license) {len(BEER_L):,}")
 print("city pages:", ", ".join(CITY_PAGES), "| no page (listed places):", CITY_SKIPPED)
+print(f"inspection results: {sum(1 for p in REST if p.ins):,} on the site, left out:", "; ".join(
+    p.name + (f" (new result {p.r['in'][2]}: look again)" if LEFT_OUT["other_business"].get(p.r["id"], p.r["in"][2]) != p.r["in"][2] else "")
+    for p in REST if p.ins_left_out) or "none", "| entries without a result to leave out:", ", ".join(sorted(HELD - {p.r["id"] for p in REST if p.ins_left_out})) or "none")
 print(f"website blocklist: {len(BLOCKLIST)} entries, {len(BLOCKED_LINKS)} links dropped:", "; ".join(f"{n} {u}" for n, u in BLOCKED_LINKS) or "none")
 for k, (r, g) in SIZES.items():
     print(f"  {k}: {r / 1024:,.0f} KB raw, {g / 1024:,.0f} KB gzip")

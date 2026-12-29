@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-19",
+ "generated": "2026-12-29",
  "domain": "https://nickstrom5.github.io/oklahoma-eats",
  "restaurants": 9881,
  "places_incl_hidden": 10404,
@@ -57,316 +57,316 @@
  "noindex_pages": [],
  "web_app_data_bytes": {
   "data/core.json": {
-   "raw": 796626,
-   "gzip": 165128
+   "raw": 846066,
+   "gzip": 179025
   },
   "data/detail-adair-county.json": {
-   "raw": 3112,
-   "gzip": 659
+   "raw": 4109,
+   "gzip": 820
   },
   "data/detail-alfalfa-county.json": {
-   "raw": 1065,
-   "gzip": 302
+   "raw": 1415,
+   "gzip": 385
   },
   "data/detail-atoka-county.json": {
-   "raw": 3892,
-   "gzip": 822
+   "raw": 4899,
+   "gzip": 992
   },
   "data/detail-beaver-county.json": {
-   "raw": 603,
-   "gzip": 252
+   "raw": 803,
+   "gzip": 313
   },
   "data/detail-beckham-county.json": {
-   "raw": 8579,
-   "gzip": 1340
+   "raw": 11002,
+   "gzip": 1640
   },
   "data/detail-blaine-county.json": {
-   "raw": 1964,
-   "gzip": 446
+   "raw": 2623,
+   "gzip": 553
   },
   "data/detail-bryan-county.json": {
-   "raw": 14601,
-   "gzip": 2182
+   "raw": 18663,
+   "gzip": 2676
   },
   "data/detail-caddo-county.json": {
-   "raw": 4374,
-   "gzip": 962
+   "raw": 5462,
+   "gzip": 1118
   },
   "data/detail-canadian-county.json": {
-   "raw": 44833,
-   "gzip": 5751
+   "raw": 57533,
+   "gzip": 6886
   },
   "data/detail-carter-county.json": {
-   "raw": 18316,
-   "gzip": 2682
+   "raw": 23270,
+   "gzip": 3235
   },
   "data/detail-cherokee-county.json": {
-   "raw": 17061,
-   "gzip": 2276
+   "raw": 21948,
+   "gzip": 2808
   },
   "data/detail-choctaw-county.json": {
-   "raw": 3066,
-   "gzip": 721
+   "raw": 3849,
+   "gzip": 843
   },
   "data/detail-cimarron-county.json": {
-   "raw": 691,
-   "gzip": 254
+   "raw": 944,
+   "gzip": 321
   },
   "data/detail-cleveland-county.json": {
-   "raw": 95926,
-   "gzip": 12043
+   "raw": 122307,
+   "gzip": 14519
   },
   "data/detail-coal-county.json": {
-   "raw": 1272,
-   "gzip": 454
+   "raw": 1621,
+   "gzip": 529
   },
   "data/detail-comanche-county.json": {
-   "raw": 37370,
-   "gzip": 4879
+   "raw": 47201,
+   "gzip": 5901
   },
   "data/detail-cotton-county.json": {
-   "raw": 1439,
-   "gzip": 463
+   "raw": 1836,
+   "gzip": 549
   },
   "data/detail-craig-county.json": {
-   "raw": 5038,
-   "gzip": 929
+   "raw": 6514,
+   "gzip": 1147
   },
   "data/detail-creek-county.json": {
-   "raw": 15910,
-   "gzip": 2157
+   "raw": 20254,
+   "gzip": 2635
   },
   "data/detail-custer-county.json": {
-   "raw": 11138,
-   "gzip": 1656
+   "raw": 14327,
+   "gzip": 2048
   },
   "data/detail-delaware-county.json": {
-   "raw": 11389,
-   "gzip": 1616
+   "raw": 14618,
+   "gzip": 1987
   },
   "data/detail-dewey-county.json": {
-   "raw": 971,
-   "gzip": 299
+   "raw": 1220,
+   "gzip": 364
   },
   "data/detail-ellis-county.json": {
-   "raw": 1177,
-   "gzip": 399
+   "raw": 1473,
+   "gzip": 480
   },
   "data/detail-garfield-county.json": {
-   "raw": 19680,
-   "gzip": 2565
+   "raw": 25180,
+   "gzip": 3131
   },
   "data/detail-garvin-county.json": {
-   "raw": 8877,
-   "gzip": 1404
+   "raw": 11386,
+   "gzip": 1702
   },
   "data/detail-grady-county.json": {
-   "raw": 11503,
-   "gzip": 1724
+   "raw": 14532,
+   "gzip": 2069
   },
   "data/detail-grant-county.json": {
-   "raw": 809,
-   "gzip": 283
+   "raw": 1060,
+   "gzip": 356
   },
   "data/detail-greer-county.json": {
-   "raw": 1259,
-   "gzip": 388
+   "raw": 1612,
+   "gzip": 479
   },
   "data/detail-harmon-county.json": {
-   "raw": 593,
-   "gzip": 184
+   "raw": 793,
+   "gzip": 253
   },
   "data/detail-harper-county.json": {
-   "raw": 1459,
-   "gzip": 343
-  },
-  "data/detail-haskell-county.json": {
-   "raw": 2713,
-   "gzip": 596
-  },
-  "data/detail-hughes-county.json": {
-   "raw": 3282,
-   "gzip": 671
-  },
-  "data/detail-jackson-county.json": {
-   "raw": 9766,
-   "gzip": 1405
-  },
-  "data/detail-jefferson-county.json": {
-   "raw": 1478,
-   "gzip": 386
-  },
-  "data/detail-johnston-county.json": {
-   "raw": 2346,
-   "gzip": 542
-  },
-  "data/detail-kay-county.json": {
-   "raw": 15435,
-   "gzip": 2148
-  },
-  "data/detail-kingfisher-county.json": {
-   "raw": 5005,
-   "gzip": 822
-  },
-  "data/detail-kiowa-county.json": {
-   "raw": 1908,
+   "raw": 1957,
    "gzip": 431
   },
-  "data/detail-latimer-county.json": {
-   "raw": 1994,
-   "gzip": 494
+  "data/detail-haskell-county.json": {
+   "raw": 3547,
+   "gzip": 713
   },
-  "data/detail-leflore-county.json": {
-   "raw": 10492,
-   "gzip": 1452
+  "data/detail-hughes-county.json": {
+   "raw": 4335,
+   "gzip": 846
   },
-  "data/detail-lincoln-county.json": {
-   "raw": 6534,
-   "gzip": 1188
+  "data/detail-jackson-county.json": {
+   "raw": 12680,
+   "gzip": 1737
   },
-  "data/detail-logan-county.json": {
-   "raw": 8868,
-   "gzip": 1559
+  "data/detail-jefferson-county.json": {
+   "raw": 1881,
+   "gzip": 471
   },
-  "data/detail-love-county.json": {
-   "raw": 3971,
-   "gzip": 883
+  "data/detail-johnston-county.json": {
+   "raw": 3050,
+   "gzip": 662
   },
-  "data/detail-major-county.json": {
-   "raw": 2169,
-   "gzip": 507
+  "data/detail-kay-county.json": {
+   "raw": 20029,
+   "gzip": 2601
   },
-  "data/detail-marshall-county.json": {
-   "raw": 6035,
-   "gzip": 1075
+  "data/detail-kingfisher-county.json": {
+   "raw": 6518,
+   "gzip": 994
   },
-  "data/detail-mayes-county.json": {
-   "raw": 13767,
-   "gzip": 1958
-  },
-  "data/detail-mcclain-county.json": {
-   "raw": 13019,
-   "gzip": 1991
-  },
-  "data/detail-mccurtain-county.json": {
-   "raw": 13570,
-   "gzip": 1914
-  },
-  "data/detail-mcintosh-county.json": {
-   "raw": 7085,
-   "gzip": 1106
-  },
-  "data/detail-murray-county.json": {
-   "raw": 6388,
-   "gzip": 1228
-  },
-  "data/detail-muskogee-county.json": {
-   "raw": 22084,
-   "gzip": 2919
-  },
-  "data/detail-noble-county.json": {
-   "raw": 3458,
-   "gzip": 727
-  },
-  "data/detail-nowata-county.json": {
-   "raw": 1485,
-   "gzip": 492
-  },
-  "data/detail-okfuskee-county.json": {
-   "raw": 2574,
-   "gzip": 578
-  },
-  "data/detail-oklahoma-county.json": {
-   "raw": 365605,
-   "gzip": 43052
-  },
-  "data/detail-okmulgee-county.json": {
-   "raw": 9480,
-   "gzip": 1400
-  },
-  "data/detail-osage-county.json": {
-   "raw": 9443,
-   "gzip": 1471
-  },
-  "data/detail-ottawa-county.json": {
-   "raw": 6315,
-   "gzip": 1196
-  },
-  "data/detail-pawnee-county.json": {
-   "raw": 4022,
-   "gzip": 721
-  },
-  "data/detail-payne-county.json": {
-   "raw": 31381,
-   "gzip": 4047
-  },
-  "data/detail-pittsburg-county.json": {
-   "raw": 12359,
-   "gzip": 1877
-  },
-  "data/detail-pontotoc-county.json": {
-   "raw": 9980,
-   "gzip": 1458
-  },
-  "data/detail-pottawatomie-county.json": {
-   "raw": 21380,
-   "gzip": 2985
-  },
-  "data/detail-pushmataha-county.json": {
-   "raw": 3082,
+  "data/detail-kiowa-county.json": {
+   "raw": 2581,
    "gzip": 536
   },
+  "data/detail-latimer-county.json": {
+   "raw": 2534,
+   "gzip": 593
+  },
+  "data/detail-leflore-county.json": {
+   "raw": 13811,
+   "gzip": 1823
+  },
+  "data/detail-lincoln-county.json": {
+   "raw": 8358,
+   "gzip": 1394
+  },
+  "data/detail-logan-county.json": {
+   "raw": 11014,
+   "gzip": 1802
+  },
+  "data/detail-love-county.json": {
+   "raw": 4883,
+   "gzip": 1025
+  },
+  "data/detail-major-county.json": {
+   "raw": 2771,
+   "gzip": 615
+  },
+  "data/detail-marshall-county.json": {
+   "raw": 7539,
+   "gzip": 1279
+  },
+  "data/detail-mayes-county.json": {
+   "raw": 17848,
+   "gzip": 2396
+  },
+  "data/detail-mcclain-county.json": {
+   "raw": 16478,
+   "gzip": 2378
+  },
+  "data/detail-mccurtain-county.json": {
+   "raw": 17388,
+   "gzip": 2331
+  },
+  "data/detail-mcintosh-county.json": {
+   "raw": 9119,
+   "gzip": 1359
+  },
+  "data/detail-murray-county.json": {
+   "raw": 7961,
+   "gzip": 1428
+  },
+  "data/detail-muskogee-county.json": {
+   "raw": 28434,
+   "gzip": 3587
+  },
+  "data/detail-noble-county.json": {
+   "raw": 4467,
+   "gzip": 881
+  },
+  "data/detail-nowata-county.json": {
+   "raw": 1779,
+   "gzip": 567
+  },
+  "data/detail-okfuskee-county.json": {
+   "raw": 3315,
+   "gzip": 694
+  },
+  "data/detail-oklahoma-county.json": {
+   "raw": 464080,
+   "gzip": 51668
+  },
+  "data/detail-okmulgee-county.json": {
+   "raw": 12330,
+   "gzip": 1744
+  },
+  "data/detail-osage-county.json": {
+   "raw": 12108,
+   "gzip": 1780
+  },
+  "data/detail-ottawa-county.json": {
+   "raw": 8047,
+   "gzip": 1422
+  },
+  "data/detail-pawnee-county.json": {
+   "raw": 5331,
+   "gzip": 902
+  },
+  "data/detail-payne-county.json": {
+   "raw": 39992,
+   "gzip": 4934
+  },
+  "data/detail-pittsburg-county.json": {
+   "raw": 15675,
+   "gzip": 2294
+  },
+  "data/detail-pontotoc-county.json": {
+   "raw": 12910,
+   "gzip": 1813
+  },
+  "data/detail-pottawatomie-county.json": {
+   "raw": 27438,
+   "gzip": 3588
+  },
+  "data/detail-pushmataha-county.json": {
+   "raw": 4143,
+   "gzip": 676
+  },
   "data/detail-roger-mills-county.json": {
-   "raw": 490,
-   "gzip": 256
+   "raw": 592,
+   "gzip": 304
   },
   "data/detail-rogers-county.json": {
-   "raw": 21402,
-   "gzip": 3093
+   "raw": 27276,
+   "gzip": 3764
   },
   "data/detail-seminole-county.json": {
-   "raw": 4901,
-   "gzip": 949
+   "raw": 6190,
+   "gzip": 1154
   },
   "data/detail-sequoyah-county.json": {
-   "raw": 10187,
-   "gzip": 1560
+   "raw": 13064,
+   "gzip": 1891
   },
   "data/detail-stephens-county.json": {
-   "raw": 9932,
-   "gzip": 1721
+   "raw": 12181,
+   "gzip": 2014
   },
   "data/detail-texas-county.json": {
-   "raw": 6186,
-   "gzip": 982
+   "raw": 7991,
+   "gzip": 1212
   },
   "data/detail-tillman-county.json": {
-   "raw": 1034,
-   "gzip": 362
+   "raw": 1279,
+   "gzip": 432
   },
   "data/detail-tulsa.json": {
-   "raw": 295550,
-   "gzip": 34705
+   "raw": 374400,
+   "gzip": 42948
   },
   "data/detail-wagoner-county.json": {
-   "raw": 15442,
-   "gzip": 2218
+   "raw": 19850,
+   "gzip": 2739
   },
   "data/detail-washington-county.json": {
-   "raw": 17127,
-   "gzip": 2467
+   "raw": 21863,
+   "gzip": 2978
   },
   "data/detail-washita-county.json": {
-   "raw": 1544,
-   "gzip": 418
+   "raw": 1996,
+   "gzip": 510
   },
   "data/detail-woods-county.json": {
-   "raw": 3133,
-   "gzip": 645
+   "raw": 3897,
+   "gzip": 779
   },
   "data/detail-woodward-county.json": {
-   "raw": 7206,
-   "gzip": 1111
+   "raw": 9164,
+   "gzip": 1358
   },
   "data/ids.json": {
    "raw": 128481,
